@@ -24,9 +24,13 @@ Route::middleware('auth')->group(function(){ //proteksi route agar hanya bisa di
     Route::resource('mahasiswa', MahasiswaController::class);
 
     route::resource('materi', MateriKuliahController::class);
+    Route::post('/materi', [MateriKuliahController::class, 'store'])->name('materi.store');
 
     Route::resource('ruang', RuangKuliahController::class);
 
     route::resource('nilai', NilaiController::class);
+    Route::put('/nilai/{id}', [NilaiController::class, 'update'])
+    ->name('nilai.update');
+
 
 }); 

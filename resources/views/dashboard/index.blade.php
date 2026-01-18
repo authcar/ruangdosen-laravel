@@ -3,7 +3,10 @@
 <head>
     <meta charset="utf-8" />
     <title>Dashboard - Ruang Dosen IBI Kwik Kian Gie</title>
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" rel="stylesheet">
     <link rel="icon" type="image/png" sizes="32x32"
       href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhqNDsRltXOVfCdtCt8bFyn9IJKZ109sGOuHX8ewHwSLZbew50bGEInBAHWIdv6RnYS4pjJCbY80sRMCcoszpM1Tt8PJ6NrgXUv-AK3TabWvpuv8DfYnmW9M5sY41bYBGPzkNTTe_Y6PJU/s600/Institut_Bisnis_Dan_Informatika_Kwik_Kian_Gie.png"
     >
@@ -11,146 +14,167 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <style>
-      @import url("https://fonts.googleapis.com/css?family=Lexend+Deca:300,500,400,600|DM+Sans:700|Inter:500,400");
+
       
       * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
       }
-      
+
       body {
-        font-family: 'Inter', sans-serif;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        font-family: 'Lexend Deca', sans-serif;
+        background: linear-gradient(135deg, #0F2854, #1C4D8D);
         min-height: 100vh;
-        padding: 20px;
+        padding: 24px;
       }
-      
+
       .container {
         max-width: 1200px;
-        margin: 0 auto;
+        margin: auto;
       }
-      
+
+      /* ================= HEADER ================= */
       .header {
-        background: white;
-        border-radius: 15px;
-        padding: 20px 30px;
-        margin-bottom: 20px;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        background: #0F2854;
+        border-radius: 18px;
+        padding: 22px 32px;
+        margin-bottom: 24px;
         display: flex;
         justify-content: space-between;
         align-items: center;
+        color: #BDE8F5;
+        box-shadow:  #0F2854;
       }
-      
+
       .header h1 {
-        color: #333;
         font-size: 24px;
+        font-weight: 700;
       }
-      
+
       .user-info {
         display: flex;
         align-items: center;
-        gap: 15px;
+        gap: 16px;
       }
-      
+
       .user-info span {
-        color: #666;
         font-weight: 500;
+        opacity: 0.9;
       }
-      
+
+      /* ================= BUTTON ================= */
       .btn {
-        padding: 10px 20px;
+        padding: 10px 22px;
+        border-radius: 10px;
         border: none;
-        border-radius: 8px;
         cursor: pointer;
-        font-weight: 500;
-        text-decoration: none;
-        display: inline-block;
-        transition: all 0.3s;
+        font-weight: 600;
+        transition: all 0.3s ease;
       }
-      
+
       .btn-logout {
-        background: #ef4444;
+        background: #4988C4;
         color: white;
       }
-      
+
       .btn-logout:hover {
-        background: #dc2626;
+        background: #1C4D8D;
         transform: translateY(-2px);
       }
-      
+
+      /* ================= WELCOME ================= */
       .welcome-card {
-        background: white;
-        border-radius: 15px;
-        padding: 40px;
-        margin-bottom: 20px;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        background: linear-gradient(135deg, #BDE8F5, #ffffff);
+        border-radius: 20px;
+        padding: 44px;
+        margin-bottom: 28px;
         text-align: center;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.15);
       }
-      
+
       .welcome-card h2 {
-        color: #667eea;
-        font-size: 32px;
+        color: #0F2854;
+        font-size: 34px;
+        font-weight: 700;
         margin-bottom: 10px;
       }
-      
+
       .welcome-card p {
-        color: #666;
+        color: #1C4D8D;
         font-size: 16px;
+        max-width: 650px;
+        margin: auto;
       }
-      
+
+      /* ================= MENU GRID ================= */
       .menu-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 20px;
-        margin-top: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 24px;
       }
-      
+
+      /* ===== CARD ===== */
       .menu-card {
         background: white;
-        border-radius: 15px;
-        padding: 30px;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        transition: all 0.3s;
-        text-align: center;
+        border-radius: 18px;
+        padding: 28px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
         text-decoration: none;
-        color: inherit;
+        box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+        transition: all 0.35s ease;
+        border-left: 6px solid #4988C4;
       }
-      
+
       .menu-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+        transform: translateY(-6px);
+        box-shadow: 0 20px 42px rgba(0,0,0,0.18);
+        border-left-color: #0F2854;
       }
-      
-      .menu-card .icon {
-        font-size: 48px;
-        margin-bottom: 15px;
+
+      /* ===== ICON ===== */
+      .menu-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 14px;
+        background: #BDE8F5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
       }
-      
-      .menu-card h3 {
-        color: #333;
-        margin-bottom: 10px;
-        font-size: 20px;
+
+      .menu-icon img {
+        width: 32px;
+        height: 32px;
       }
-      
-      .menu-card p {
-        color: #666;
+
+      /* ===== TEXT ===== */
+      .menu-content h3 {
+        color: #0F2854;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+
+      .menu-content p {
+        color: #1C4D8D;
         font-size: 14px;
+        line-height: 1.5;
       }
-      
-      .card-jadwal { border-top: 4px solid #3b82f6; }
-      .card-mahasiswa { border-top: 4px solid #10b981; }
-      .card-materi { border-top: 4px solid #f59e0b; }
-      .card-nilai { border-top: 4px solid #8b5cf6; }
-    </style>
+
+      </style>
+
 </head>
-<body>
+<body class="font-sans">
     <div class="container">
         <!-- Header -->
         <div class="header">
-            <h1>🎓 Ruang Dosen IBI Kwik Kian Gie</h1>
+            <h1>🏫 Ruang Dosen IBI Kwik Kian Gie</h1>
             <div class="user-info">
-                <span>👤 {{ auth()->user()->nama }}</span>
+                <span>👩🏻‍🎓 {{ auth()->user()->nama }}</span>
                 <form action="{{ route('logout') }}" method="POST" style="display: inline;">
                     @csrf
                     <button type="submit" class="btn btn-logout">Logout</button>
@@ -160,36 +184,54 @@
 
         <!-- Welcome Card -->
         <div class="welcome-card">
-            <h2>Selamat Datang, {{ auth()->user()->nama }}! 👋</h2>
+            <h2>Selamat Datang!</h2>
             <p>Selamat datang di sistem manajemen ruang dosen. Kelola jadwal, mahasiswa, dan materi kuliah Anda dengan mudah.</p>
         </div>
 
         <!-- Menu Grid -->
         <div class="menu-grid">
-            <a href="{{ route('jadwal.index') }}" class="menu-card card-jadwal">
-                <div class="icon">📅</div>
-                <h3>Jadwal Kuliah</h3>
-                <p>Lihat dan kelola jadwal mengajar Anda</p>
-            </a>
 
-            <a href="{{ route('mahasiswa.index') }}" class="menu-card card-mahasiswa">
-                <div class="icon">👨‍🎓</div>
-                <h3>Data Mahasiswa</h3>
-                <p>Kelola data mahasiswa yang Anda ajar</p>
-            </a>
+          <a href="{{ route('jadwal.index') }}" class="menu-card">
+              <span class="material-symbols-rounded menu-icon">
+                  calendar_month
+              </span>
+              <div class="menu-content">
+                  <h3>Jadwal Kuliah</h3>
+                  <p>Lihat dan kelola jadwal mengajar Anda</p>
+              </div>
+          </a>
 
-            <a href="{{ route('materi.index') }}" class="menu-card card-materi">
-                <div class="icon">📚</div>
-                <h3>Materi Kuliah</h3>
-                <p>Upload dan kelola materi perkuliahan</p>
-            </a>
+          <a href="{{ route('mahasiswa.index') }}" class="menu-card">
+               <span class="material-symbols-rounded menu-icon">
+                  school
+              </span>
+              <div class="menu-content">
+                  <h3>Data Mahasiswa</h3>
+                  <p>Kelola data mahasiswa yang Anda ajar</p>
+              </div>
+          </a>
 
-            <a href="{{ route('nilai.index') }}" class="menu-card card-nilai">
-                <div class="icon">📊</div>
-                <h3>Nilai Mahasiswa</h3>
-                <p>Input dan kelola nilai mahasiswa</p>
-            </a>
+          <a href="{{ route('materi.index') }}" class="menu-card">
+              <span class="material-symbols-rounded menu-icon">
+                  menu_book
+              </span>
+              <div class="menu-content">
+                  <h3>Materi Kuliah</h3>
+                  <p>Upload dan kelola materi perkuliahan</p>
+              </div>
+          </a>
 
-    </div>
+          <a href="{{ route('nilai.index') }}" class="menu-card">
+              <span class="material-symbols-rounded menu-icon">
+                  bar_chart
+              </span>
+              <div class="menu-content">
+                  <h3>Nilai Mahasiswa</h3>
+                  <p>Input dan kelola nilai mahasiswa</p>
+              </div>
+          </a>
+
+</div>
+
 </body>
 </html>

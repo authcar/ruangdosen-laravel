@@ -12,5 +12,6 @@ class Mahasiswa extends Model
         'nama',
         'nim',
         'angkatan',
+        'email',
     ];
 }
